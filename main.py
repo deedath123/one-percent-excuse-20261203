@@ -14,7 +14,20 @@ ENTRY = (
 )
 
 
+def validate_entry(text: str) -> None:
+    """Guard the entry text before it is written out."""
+    if not text:
+        raise ValueError("entry text must not be empty")
+    if len(text) > 200:
+        raise ValueError(
+            f"entry text is {len(text)} characters, over the 200-character limit"
+        )
+    if "\n" in text:
+        raise ValueError("entry text must be a single line with no newline characters")
+
+
 def main() -> None:
+    validate_entry(ENTRY)
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     # Clear only the contents of /output, never the directory itself.
